@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A little love letter for the one who makes a lifetime feel far too short.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Till Death Is Too Soon</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.8-8-10.2a4.1 4.1 0 0 1 8-1.6 4.1 4.1 0 0 1 8 1.6C20 15.2 12 20 12 20Z"/></symbol>
+    <symbol id="envelope" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="1"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M5 3.5h13a1 1 0 0 1 1 1v16H6a3 3 0 0 1 0-6h13M6 3.5a3 3 0 0 0-3 3v11m5-10h6m-6 3h4m-6 7h10"/></symbol>
+    <symbol id="ring" viewBox="0 0 24 24"><path d="M9 8.8a7 7 0 1 0 6 0M10 3h4l2 2.5L12 10 8 5.5 10 3Zm-2 2.5h8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3.5 12h16m-5.5-5.5 5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2c.8 6 2 8.5 9 10-7 1.5-8.2 4-9 10-.8-6-2-8.5-9-10 7-1.5 8.2-4 9-10Z"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="6" y="10" width="12" height="10" rx="1.5"/><path d="M8.5 10V7.5a3.5 3.5 0 1 1 7 0V10m-3.5 4v2"/></symbol>
+  </svg>
+
+  <header class="site-header">
+    <div class="frame header-inner">
+      <button class="brand eyebrow" type="button" data-go="0" aria-label="A Dark Romance, return to the sealed letter">
+        <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></span>
+        A Dark Romance
+      </button>
+      <p class="progress eyebrow"><span class="dot"></span> <span>Chapter <span id="chapter-number">I</span></span> <span class="rose">/</span> III</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="frame hero" data-chapter="0" aria-labelledby="letter-title">
+      <div class="hero-copy">
+        <p class="eyebrow dedication"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg> For your eyes only</p>
+        <h1 id="letter-title" tabindex="-1">Till Death <em>Is Too Soon.</em></h1>
+        <p class="intro">A little love letter for the one who makes a lifetime feel far too short.</p>
+        <button class="action" type="button" data-go="1">
+          <svg class="icon" aria-hidden="true"><use href="#envelope"/></svg>
+          Break the Seal
+          <svg class="icon action-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+        <noscript><p class="intro">Enable JavaScript to open the letter.</p></noscript>
+      </div>
+      <figure class="art">
+        <div class="art-fallback" hidden aria-hidden="true">
+          <div class="fallback-envelope">
+            <svg class="fallback-flap" viewBox="0 0 300 190" preserveAspectRatio="none"><path d="m0 0 150 106L300 0M0 190l115-108m185 108L185 82"/></svg>
+            <span class="fallback-seal"><svg class="icon"><use href="#heart"/></svg></span>
+          </div>
+        </div>
+        <img id="letter-image" src="./sealed-letter.webp" width="1536" height="1024" alt="A black envelope sealed in crimson wax, nestled among dark roses">
+      </figure>
+    </section>
+
+    <section class="frame diary" data-chapter="1" aria-labelledby="diary-title" hidden>
+      <div class="diary-paper">
+        <p class="eyebrow rose">Chapter II · The Diary</p>
+        <h1 id="diary-title" tabindex="-1">My darling,</h1>
+        <p class="intro">I don’t want eternity if it means missing the little things. These are a few I’d keep forever.</p>
+        <div class="flourish" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></div>
+        <!-- Replace these entries with your own memories. -->
+        <ol class="entries">
+          <li>
+            <p class="eyebrow rose">Entry I</p>
+            <h2>The first time I knew</h2>
+            <p>Somewhere between wanting to tell you everything and wanting to hear every little thing about your day, I realized I was in trouble. The very best kind.</p>
+          </li>
+          <li>
+            <p class="eyebrow rose">Entry II</p>
+            <h2>My favorite sound</h2>
+            <p>It’s your laugh from the next room, especially when I have no idea what you’re laughing at yet. I always want to go find out.</p>
+          </li>
+          <li>
+            <p class="eyebrow rose">Entry III</p>
+            <h2>All our ordinary Tuesdays</h2>
+            <p>The dream isn’t some grand affair. It’s the walk home with your hand in mine, deciding what to make for dinner. I want to spend a lifetime having that conversation.</p>
+          </li>
+        </ol>
+        <button class="action" type="button" data-go="2">
+          One Last Thing <svg class="icon action-arrow" aria-hidden="true"><use href="#arrow"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="question" data-chapter="2" aria-labelledby="question-title" hidden>
+      <div>
+        <svg class="icon question-ring" aria-hidden="true"><use href="#ring"/></svg>
+        <p class="eyebrow rose">Chapter III · The Question</p>
+        <h1 id="question-title" tabindex="-1">Will you <em>marry me?</em></h1>
+        <div class="flourish" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></div>
+      </div>
+    </section>
+
+    <nav class="frame chapter-nav" aria-label="Chapters">
+      <div class="flourish divider" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></div>
+      <ol class="chapter-list">
+        <li>
+          <button class="chapter-card" type="button" data-go="0" aria-current="step">
+            <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg></span>
+            <span class="chapter-text"><span class="eyebrow">Chapter I</span><span class="chapter-title">The Sealed Letter</span></span>
+            <span class="sr-only lock-label" hidden>Locked</span>
+            <svg class="icon chapter-status" aria-hidden="true"><use href="#spark"/></svg>
+          </button>
+        </li>
+        <li>
+          <button class="chapter-card" type="button" data-go="1" disabled>
+            <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#book"/></svg></span>
+            <span class="chapter-text"><span class="eyebrow">Chapter II</span><span class="chapter-title">The Diary</span></span>
+            <span class="sr-only lock-label">Locked</span>
+            <svg class="icon chapter-status" aria-hidden="true"><use href="#lock"/></svg>
+          </button>
+        </li>
+        <li>
+          <button class="chapter-card" type="button" data-go="2" disabled>
+            <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#ring"/></svg></span>
+            <span class="chapter-text"><span class="eyebrow">Chapter III</span><span class="chapter-title">The Question</span></span>
+            <span class="sr-only lock-label">Locked</span>
+            <svg class="icon chapter-status" aria-hidden="true"><use href="#lock"/></svg>
+          </button>
+        </li>
+      </ol>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <p class="eyebrow">Private correspondence</p>
+      <p class="signoff"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg> Yours, in this life and the next.</p>
+    </div>
+  </footer>
+
+  <script>
+    const chapters = [...document.querySelectorAll('[data-chapter]')];
+    const cards = [...document.querySelectorAll('.chapter-card')];
+    const numerals = ['I', 'II', 'III'];
+    let current = 0;
+    let unlocked = 0;
+
+    function showChapter(next) {
+      if (next === current || !chapters[next]) return;
+      current = next;
+      unlocked = Math.max(unlocked, next);
+      chapters.forEach((chapter, index) => { chapter.hidden = index !== next; });
+      cards.forEach((card, index) => {
+        const locked = index > unlocked;
+        card.disabled = locked;
+        if (index === next) card.setAttribute('aria-current', 'step');
+        else card.removeAttribute('aria-current');
+        card.querySelector('.lock-label').hidden = !locked;
+        card.querySelector('.chapter-status use').setAttribute('href', locked ? '#lock' : index === next ? '#spark' : '#arrow');
+      });
+      document.getElementById('chapter-number').textContent = numerals[next];
+      chapters[next].querySelector('h1').focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll('[data-go]').forEach((button) => {
+      button.addEventListener('click', () => showChapter(Number(button.dataset.go)));
+    });
+
+    const image = document.getElementById('letter-image');
+    function showFallback() {
+      image.hidden = true;
+      document.querySelector('.art-fallback').hidden = false;
+    }
+    image.addEventListener('error', showFallback);
+    if (image.complete && !image.naturalWidth) showFallback();
+  </script>
+</body>
+</html>
