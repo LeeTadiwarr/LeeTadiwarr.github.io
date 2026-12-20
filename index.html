@@ -7,6 +7,49 @@
   <meta name="robots" content="noindex, nofollow">
   <title>Till Death Is Too Soon</title>
   <link rel="stylesheet" href="./styles.css">
+  <style>
+    /* Music toggle: self-contained so styles.css doesn't need to change */
+    .music-toggle {
+      position: fixed;
+      right: max(1rem, env(safe-area-inset-right));
+      bottom: max(1rem, env(safe-area-inset-bottom));
+      z-index: 50;
+      width: 3rem;
+      height: 3rem;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(190, 40, 70, .6);
+      background: rgba(12, 6, 8, .8);
+      color: #e8a0b0;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: transform .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .music-toggle:hover { transform: scale(1.06); border-color: rgba(230, 70, 100, .9); color: #fff; }
+    .music-toggle:focus-visible { outline: 2px solid #e8a0b0; outline-offset: 3px; }
+    .music-toggle svg {
+      width: 1.35rem;
+      height: 1.35rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .music-toggle .icon-off { display: none; }
+    .music-toggle[aria-pressed="false"] .icon-on { display: none; }
+    .music-toggle[aria-pressed="false"] .icon-off { display: block; }
+    .music-toggle[aria-pressed="true"] { animation: music-pulse 2.8s ease-in-out infinite; }
+    @keyframes music-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(190, 40, 70, .0); }
+      50% { box-shadow: 0 0 14px 2px rgba(190, 40, 70, .45); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .music-toggle[aria-pressed="true"] { animation: none; }
+    }
+  </style>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -23,7 +66,7 @@
     <div class="frame header-inner">
       <button class="brand eyebrow" type="button" data-go="0" aria-label="A Dark Romance, return to the sealed letter">
         <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#heart"/></svg></span>
-        A Dark Romance
+        For My and Ari's dark romance
       </button>
       <p class="progress eyebrow"><span class="dot"></span> <span>Chapter <span id="chapter-number">I</span></span> <span class="rose">/</span> III</p>
     </div>
@@ -91,36 +134,6 @@
         <div class="flourish" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></div>
       </div>
     </section>
-
-    <nav class="frame chapter-nav" aria-label="Chapters">
-      <div class="flourish divider" aria-hidden="true"><svg class="icon"><use href="#spark"/></svg></div>
-      <ol class="chapter-list">
-        <li>
-          <button class="chapter-card" type="button" data-go="0" aria-current="step">
-            <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#envelope"/></svg></span>
-            <span class="chapter-text"><span class="eyebrow">Chapter I</span><span class="chapter-title">The Sealed Letter</span></span>
-            <span class="sr-only lock-label" hidden>Locked</span>
-            <svg class="icon chapter-status" aria-hidden="true"><use href="#spark"/></svg>
-          </button>
-        </li>
-        <li>
-          <button class="chapter-card" type="button" data-go="1" disabled>
-            <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#book"/></svg></span>
-            <span class="chapter-text"><span class="eyebrow">Chapter II</span><span class="chapter-title">The Diary</span></span>
-            <span class="sr-only lock-label">Locked</span>
-            <svg class="icon chapter-status" aria-hidden="true"><use href="#lock"/></svg>
-          </button>
-        </li>
-        <li>
-          <button class="chapter-card" type="button" data-go="2" disabled>
-            <span class="medallion"><svg class="icon" aria-hidden="true"><use href="#ring"/></svg></span>
-            <span class="chapter-text"><span class="eyebrow">Chapter III</span><span class="chapter-title">The Question</span></span>
-            <span class="sr-only lock-label">Locked</span>
-            <svg class="icon chapter-status" aria-hidden="true"><use href="#lock"/></svg>
-          </button>
-        </li>
-      </ol>
-    </nav>
   </main>
 
   <footer class="site-footer">
@@ -130,26 +143,24 @@
     </div>
   </footer>
 
+  <!-- Background music: put your track at ./our-song.mp3 (or change the src below) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="./our-song.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false" aria-label="Play background music" title="Music">
+    <svg class="icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg>
+    <svg class="icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M3 3l18 18"/></svg>
+  </button>
+
   <script>
     const chapters = [...document.querySelectorAll('[data-chapter]')];
-    const cards = [...document.querySelectorAll('.chapter-card')];
     const numerals = ['I', 'II', 'III'];
     let current = 0;
-    let unlocked = 0;
 
     function showChapter(next) {
       if (next === current || !chapters[next]) return;
       current = next;
-      unlocked = Math.max(unlocked, next);
       chapters.forEach((chapter, index) => { chapter.hidden = index !== next; });
-      cards.forEach((card, index) => {
-        const locked = index > unlocked;
-        card.disabled = locked;
-        if (index === next) card.setAttribute('aria-current', 'step');
-        else card.removeAttribute('aria-current');
-        card.querySelector('.lock-label').hidden = !locked;
-        card.querySelector('.chapter-status use').setAttribute('href', locked ? '#lock' : index === next ? '#spark' : '#arrow');
-      });
       document.getElementById('chapter-number').textContent = numerals[next];
       chapters[next].querySelector('h1').focus({ preventScroll: true });
       window.scrollTo(0, 0);
@@ -166,6 +177,45 @@
     }
     image.addEventListener('error', showFallback);
     if (image.complete && !image.naturalWidth) showFallback();
+
+    /* ---------- Background music ---------- */
+    const music = document.getElementById('bg-music');
+    const musicBtn = document.getElementById('music-toggle');
+    let userMuted = false; // true once the visitor pauses it themselves
+    music.volume = 0.5;
+
+    function setMusicState(playing) {
+      musicBtn.setAttribute('aria-pressed', String(playing));
+      musicBtn.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+    }
+
+    function playMusic() {
+      const attempt = music.play();
+      if (attempt && typeof attempt.then === 'function') {
+        attempt.then(() => setMusicState(true)).catch(() => setMusicState(false));
+      } else {
+        setMusicState(!music.paused);
+      }
+    }
+
+    musicBtn.addEventListener('click', () => {
+      if (music.paused) {
+        userMuted = false;
+        playMusic();
+      } else {
+        userMuted = true;
+        music.pause();
+        setMusicState(false);
+      }
+    });
+
+    // Browsers block autoplay, so the music starts when the seal is broken.
+    document.querySelector('.hero .action').addEventListener('click', () => {
+      if (!userMuted && music.paused) playMusic();
+    });
+
+    // If the audio file is missing, hide the button rather than leave it broken.
+    music.addEventListener('error', () => { musicBtn.hidden = true; }, true);
   </script>
 </body>
 </html>
